@@ -1,5 +1,5 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
-import { AppContextType, User } from '@/@types/app.types';
+import { createContext, useContext, useState, type ReactNode } from 'react';
+import type { AppContextType, User } from '../@types/app.types';
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
@@ -29,6 +29,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAppContext = () => {
   const context = useContext(AppContext);
   if (context === undefined) {
