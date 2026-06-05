@@ -2,90 +2,95 @@
 
 ```mermaid
 flowchart TD
-    A[Usuário abre o app] --> B[Onboarding]
+    A[Usuário abre o app] --> B{Existe token salvo no storage?}
 
-    B --> C[Apresentação do app]
-    C --> D[Benefícios e funcionalidades]
-    D --> E[Segurança dos dados]
-    E --> F[Começar agora]
+    B -->|Sim| C[Login automático]
+    C --> D[Acessa o app]
 
-    F --> G[Cadastro]
+    B -->|Não| E[Onboarding]
 
-    G --> H{Cadastro realizado?}
+    E --> F[Apresentação do app]
+    F --> G[Benefícios e funcionalidades]
+    G --> H[Segurança dos dados]
+    H --> I[Começar agora]
 
-    H -->|Não| G
-    H -->|Sim| I[Login automático ou tela de login]
+    I --> J[Cadastro]
 
-    I --> J{Sessão válida?}
+    J --> K{Cadastro realizado?}
 
-    J -->|Não| K[Login]
-    K --> L{Login realizado?}
-    L -->|Não| K
-    L -->|Sim| M[Acessa o app]
+    K -->|Não| J
+    K -->|Sim| L[Tela de login]
 
-    J -->|Sim| M[Acessa o app]
+    L --> M[Usuário informa e-mail e senha]
+    M --> N{Login realizado?}
 
-    M --> N[Dashboard / Resumo]
+    N -->|Não| L
+    N -->|Sim| O[Salvar token no storage]
 
-    N --> O[Visualizar saldo atual]
-    N --> P[Visualizar total de receitas]
-    N --> Q[Visualizar total de despesas]
-    N --> R[Visualizar gráficos financeiros]
+    O --> D
 
-    M --> S[Menu principal]
+    D --> P[Dashboard / Resumo]
 
-    S --> T[Resumo]
-    S --> U[Receitas]
-    S --> V[Despesas]
-    S --> W[Configurações]
-    S --> X[Sair]
+    P --> P1[Visualizar saldo atual]
+    P --> P2[Visualizar total de receitas]
+    P --> P3[Visualizar total de despesas]
+    P --> P4[Visualizar gráficos financeiros]
 
-    T --> N
+    D --> Q[Menu principal]
 
-    U --> U1[Listar receitas]
-    U1 --> U2[Criar nova receita]
-    U1 --> U3[Editar receita]
-    U1 --> U4[Excluir receita]
+    Q --> R[Resumo]
+    Q --> S[Receitas]
+    Q --> T[Despesas]
+    Q --> U[Configurações]
+    Q --> V[Sair]
 
-    U2 --> U5{Receita salva?}
-    U5 -->|Sim| U1
-    U5 -->|Não| U2
+    R --> P
 
-    U3 --> U6{Alteração salva?}
-    U6 -->|Sim| U1
-    U6 -->|Não| U3
+    S --> S1[Listar receitas]
+    S1 --> S2[Criar nova receita]
+    S1 --> S3[Editar receita]
+    S1 --> S4[Excluir receita]
 
-    U4 --> U7{Confirmar exclusão?}
-    U7 -->|Sim| U1
-    U7 -->|Não| U1
+    S2 --> S5{Receita salva?}
+    S5 -->|Sim| S1
+    S5 -->|Não| S2
 
-    V --> V1[Listar despesas]
-    V1 --> V2[Criar nova despesa]
-    V1 --> V3[Editar despesa]
-    V1 --> V4[Excluir despesa]
+    S3 --> S6{Alteração salva?}
+    S6 -->|Sim| S1
+    S6 -->|Não| S3
 
-    V2 --> V5{Despesa salva?}
-    V5 -->|Sim| V1
-    V5 -->|Não| V2
+    S4 --> S7{Confirmar exclusão?}
+    S7 -->|Sim| S1
+    S7 -->|Não| S1
 
-    V3 --> V6{Alteração salva?}
-    V6 -->|Sim| V1
-    V6 -->|Não| V3
+    T --> T1[Listar despesas]
+    T1 --> T2[Criar nova despesa]
+    T1 --> T3[Editar despesa]
+    T1 --> T4[Excluir despesa]
 
-    V4 --> V7{Confirmar exclusão?}
-    V7 -->|Sim| V1
-    V7 -->|Não| V1
+    T2 --> T5{Despesa salva?}
+    T5 -->|Sim| T1
+    T5 -->|Não| T2
 
-    W --> W1[Alterar nome]
-    W --> W2[Alterar imagem]
-    W --> W3[Alterar senha]
+    T3 --> T6{Alteração salva?}
+    T6 -->|Sim| T1
+    T6 -->|Não| T3
 
-    W1 --> W4{Dados salvos?}
-    W2 --> W4
-    W3 --> W4
+    T4 --> T7{Confirmar exclusão?}
+    T7 -->|Sim| T1
+    T7 -->|Não| T1
 
-    W4 -->|Sim| W
-    W4 -->|Não| W
+    U --> U1[Alterar nome]
+    U --> U2[Alterar imagem]
+    U --> U3[Alterar senha]
 
-    X --> X1[Logout]
-    X1 --> K
+    U1 --> U4{Dados salvos?}
+    U2 --> U4
+    U3 --> U4
+
+    U4 -->|Sim| U
+    U4 -->|Não| U
+
+    V --> V1[Logout]
+    V1 --> V2[Remover token do storage]
+    V2 --> L
